@@ -1,0 +1,110 @@
+body{
+    background-color: #b1e7ff;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+h1{
+    color: #09152b;
+}
+
+p{
+   color:#082751;
+}
+
+button{
+    background-color: #fffafb;
+    color: #063977;
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    font-size:18px;
+    cursor: pointer;/* by using the cursor as pointer it shows hand on the button */
+    margin:30px;
+    transition: 0.3s;
+    transform: scale(1); /* by using the transform scale it will increase the size of the button when hovered */
+    animation: bounce 1s infinite;    /*bounce is keyframe name, duration 1 second to complete the bounce, infinite is repeat the loop forever*/
+}
+
+button:hover{
+    background-color: #035cc2;
+    cursor: pointer;
+}
+
+/* keyframes used for creating own animation for buttons */
+@keyframes bounce{
+    0%{
+        transform: translateY(0);
+    }
+    /* 0% — button starts in its normal position. */
+    50%{
+        transform: translateY(-10px);
+    }
+    /* 50% — button moves up by 10 pixels. */
+    100%{
+        transform: translateY(0);
+    }
+    /* 100% — button returns to its starting position. */
+}
+
+.game-result {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.choice-display {
+    background-color: white;
+    font-size: 55px;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90px;
+}
+
+.game-result h2 {
+    color: purple;
+}
+
+.result {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+/* Winning animation */
+@keyframes winBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Losing animation */
+@keyframes loseShake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+
+/* Tie animation */
+@keyframes tiePulse {
+    50% { transform: scale(1.15); }
+}
+
+.confetti-piece {
+    position: fixed;
+    top: -20px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: fall 2s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
